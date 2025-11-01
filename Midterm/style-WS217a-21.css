@@ -1,0 +1,494 @@
+:root {
+	--snow: #F6F0F0;
+	--imp_red: #F71735;
+  --rblack: #011627;
+	--neon: #5465FF;
+	--e_blue: #41E4F6;
+	--w_smoke: #F3F3F3;
+  --m_green: #034748;
+  --jet: #30323D;
+  --r_back: #A31639;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* style the nav bar */
+nav {
+  width: 100%;
+  display: flex;
+  background: #000;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  height: 80px;
+  /* this basically allows the logo to transpass it's own nav */
+  /* I want the logo to be bigger than the nav bar itself, not really transpassing it 
+  but the nav was "holding" the logo and not allowing it to be bigger*/
+  overflow: visible;
+}              
+/* style the hamburger */
+nav label {
+    display: inline-block;
+    color: #fff;
+    background: #a02620;
+    font-style: normal;
+    font-size: 1.2rem;
+    padding: 10%;
+} 
+/* this is hiding the base ul styles and the ul itself*/
+nav ul {
+    list-style: none;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    display: none;
+} 
+/* style the menu item */
+nav li {
+    border-bottom: none;
+    height: auto;
+    font-size: 1.1rem;
+    display: block;
+}           
+/* set the base styles for the hyperlink */              
+nav a {
+    text-decoration: none;
+    color: #fff;
+    padding: 2px 5px;
+    display: block;
+    transition: background-color 0.3s;
+}
+/* logo sizing and placement */
+nav .logo {
+  display: flex;
+  align-items: center;
+}
+nav .logo img {
+  height: 95px; 
+  margin: 5px;
+}
+/* "If this shit is true, then the ul will appear" */
+nav input:checked ~ ul {
+    display: block;
+}   
+/*sets the hover state with a background color*/
+nav a:hover {
+    display: block;
+    background-color: var(--r_back);
+}
+/* turn labels into buttons */
+label.themes { 
+    margin-top: 10px;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 10px 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+/* hide the radio buttons */
+input[name="page-theme"] { 
+    display: none;
+}
+/* Dark theme */
+input#blackbeard:checked ~ main label[for=blackbeard],
+input#blackbeard:checked ~ main {
+  background-color: var(--rblack);
+  color: var(--w_smoke);
+}
+/* Red/Light Theme */
+input#nika:checked ~ main label[for=nika], /* this indicates which label is active */
+input#nika:checked ~ main /* this set up the themes */{
+  background-color: var(--imp_red);
+  color: #fff;
+}
+/* Electrical theme */
+input#enel:checked ~ main label[for=enel],
+input#enel:checked ~ main {
+  background-color: var(--e_blue);
+  color: #fff;
+}
+footer {
+  display: flex;
+  padding: 20px;
+  margin-top: 20px;
+  color: #ffffff;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: var(--rblack);
+}
+.container {
+    width: 100%;
+    height: 800px;
+    position: relative;
+}
+/*this is making the video cover the entire container 
+and layering it behind the content */
+#myVideo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  z-index: -2;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--snow);
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* this is making the about section digestible */
+.box-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  /* V specially this V */
+  padding: 10%;
+  /* Used css gradient to make a circle to put some text inside it */
+  background: var(--w_smoke);
+  background: radial-gradient(circle, var(--w_smoke) 77%, var(--imp_red) 31%);
+}
+/* styling the facts section */
+.box-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 7%;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 20px;
+  background: var(--w_smoke);
+}
+.box-facts h1 {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 2.5rem;
+  color: var(--rblack);
+}
+/* making the card with some shadow, adjusting some margins, and
+making it more like a card */
+.fact-cards {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  margin: 10px;
+  width: 270px;
+  height: 350px;
+  border-radius: 14px;
+  box-shadow: 0 4px 8px var(--r_back);
+  position: relative;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden; /* making sure nothing overflows the card */
+  cursor: pointer;
+}
+/* image covers the whole card like a bg */
+.fact-images,
+.fact-cards img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+/* how the text appears, overlaying the image */
+.fact-cards h2{ 
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  color: var(--jet);
+  font-size: 1rem;
+  z-index: 3;
+}
+.fact-cards p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  color: var(--rblack);
+  font-size: 0.9rem;
+  z-index: 3;
+}
+
+.fact-cards {
+  border-width: 1px;
+  border-color: var(--jet);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+  background-color: var(--jet);
+}
+.fact-cards .fact-images,
+.fact-cards img {
+  transform: scale(1.05);
+  opacity: 0.25;
+} /* changing the opacity and color to make the letters clear to read */
+.fact-cards h2,
+.fact-cards p {
+  opacity: 1;
+  color: var(--w_smoke);
+}
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  padding: 5%;
+  width: 100%;
+  height: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 15px;
+}
+.gallery-images {
+  border: 1px solid var(--rblack);
+  margin: 10px;
+  width: 400px;
+  height: 300px;
+  border-radius: 14px;
+  box-shadow: 0 4px 8px var(--r_back);
+  position: relative;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--imp_red);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 8px var(--r_back);
+}
+/* making the form not look like garbage */
+.box-contact {
+  box-shadow: 0 4px 8px var(--r_back);
+  border-radius: 15px;
+  /* even if its not necessary I was trying to center this red box
+  but I don't why I feel this is not centered 🫠 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.box-contact h1 {
+  color: var(--r_back);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  justify-content: center;
+  align-self: center;
+}
+#sun:hover,
+#dark:hover,
+#moon:hover {
+    background-color: #333;
+    color: #fff;
+}
+#button_1 {
+  height: 42px;
+  width: 200px;
+  background: transparent;
+  border-color: var(--snow);
+  border-radius: 20px;
+  cursor: pointer;
+}
+#button_1:hover {
+  animation: gum 0.72s;
+}
+#facts h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+#we-r {
+  color: var(--imp_red);
+}
+#contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  padding: 80px 20px;
+  background: linear-gradient(to bottom, var(--r_back), var(--snow));
+
+}
+/*this is hiding the checkbox */
+#hamburger { display: none; }
+
+/* desktop/tablet styles */
+@media (min-width: 768px) {
+    /* hide the hamburger icon */
+    nav label { display: none; }
+    /* make the menu a flex row on the right */
+    nav ul { 
+        display: flex;
+         align-items: center;
+         gap: 1rem;
+         background: transparent;
+         margin-right: 1rem;
+     }
+     /* set the style of the main menu items */
+     nav ul li {
+         width: auto;
+         display: inline-block;
+         border-top: 0;
+     }
+     .box-facts {
+       display: flex;
+       flex-wrap: wrap;
+       justify-content: center;
+       text-align: center;
+       padding: 5;
+       width: 100%;
+       height: auto;
+       max-width: 1200px;
+       margin: 0 auto;
+       gap: 15px;
+     }
+     .fact-cards {
+  border: 1px solid var(--rblack);
+  margin: 10px;
+  width: 270px;
+  height: 350px;
+  border-radius: 14px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+  padding: 0; /* remove internal padding so image fills everything */
+}
+
+/* image cover the whole card */
+.fact-images,
+.fact-cards img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  display: block;
+}
+/* invisible text appears like that when hovered */
+.fact-cards h2{ 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  color: var(--jet);
+  font-size: 1rem;
+  transition: opacity 0.4s ease, color 0.4s ease;
+  z-index: 3;
+}
+.fact-cards p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  color: var(--rblack);
+  font-size: 0.9rem;
+  transition: opacity 0.4s ease, color 0.4s ease;
+  z-index: 3;
+}
+/* basically it makes the image darker so you can see more easily the text */
+.fact-cards:hover {
+  border-width: 1px;
+  border-color: var(--jet);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+  transform: translateY(-5px); /* and moves it slightly up */
+  background-color: var(--jet);
+}
+.fact-cards:hover .fact-images,
+.fact-cards:hover img {
+  transform: scale(1.25); /* this makes a zoom effect in the image */
+  opacity: 0.25;
+}
+.fact-cards:hover h2,
+.fact-cards:hover p {
+  opacity: 1;
+  color: var(--w_smoke);
+}
+}
+/* boing-boing animation */ /*I know it is ridiculous ☠️ but I swear 
+it makes sense with the character on the video */
+@keyframes gum{
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.25, 0.75);
+  }
+  40% {
+    transform: scale(0.75, 1.25);
+  }
+  50% {
+    transform: scale(1.15, 0.85);
+  }
+  65% {
+    transform: scale(0.95, 1.05);
+  }
+  75% {
+    transform: scale(1.05, 0.95);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
